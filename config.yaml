@@ -1,0 +1,80 @@
+# ResearchFlow 配置中心
+# 统一管理 LLM、数据源、存储等配置
+
+# LLM 配置
+llm:
+  primary:
+    provider: "groq"
+    model: "llama-3.1-70b-versatile"
+    api_key: "${GROQ_API_KEY}"
+    temperature: 0.7
+    max_tokens: 2000
+
+  fallback:
+    provider: "ollama"
+    model: "llama3.1"
+    base_url: "http://localhost:11434"
+    temperature: 0.7
+    max_tokens: 2000
+
+# 数据源配置
+data_sources:
+  arxiv:
+    enabled: true
+    categories: ["cs.AI", "cs.LG", "cs.CL", "cs.CV"]
+    max_results: 50
+    update_interval: 3600  # 每小时
+
+  github:
+    enabled: true
+    topics: ["machine-learning", "deep-learning", "llm", "ai-agent"]
+    min_stars: 100
+    update_interval: 3600
+
+  huggingface:
+    enabled: true
+    categories: ["models", "datasets", "spaces"]
+    trending_period: "daily"
+    update_interval: 3600
+
+# 数据库配置
+database:
+  provider: "supabase"
+  connection_string: "${DATABASE_URL}"
+  vector_dimension: 1536  # OpenAI embedding 维度
+
+# 存储配置
+storage:
+  provider: "supabase"
+  bucket_name: "researchflow-files"
+  max_file_size: 52428800  # 50MB
+
+# 认证配置
+auth:
+  provider: "clerk"
+  frontend_api: "${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}"
+  backend_api: "${CLERK_SECRET_KEY}"
+
+# 应用配置
+app:
+  name: "ResearchFlow"
+  version: "0.1.0"
+  frontend_url: "http://localhost:3000"
+  backend_url: "http://localhost:8000"
+
+# UI 主题配置
+theme:
+  primary_color: "#1E3A8A"
+  secondary_color: "#3B82F6"
+  accent_color: "#10B981"
+  background_dark: "#0F172A"
+  card_radius: "12px"
+  animation_duration: "200ms"
+
+# 功能开关
+features:
+  ai_summary: true
+  pdf_analysis: true
+  vector_search: true
+  chatbot: true
+  dark_mode: true
